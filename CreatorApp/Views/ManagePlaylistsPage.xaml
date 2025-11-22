@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CreatorApp.Views.ManagePlaylistsPage"
+             Title="Gerenciar Playlists">
+
+    <VerticalStackLayout Padding="16" Spacing="12">
+        <Label Text="Playlists" FontSize="20" />
+
+        <CollectionView x:Name="PlaylistsList" SelectionMode="Single" HeightRequest="300">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <StackLayout Padding="10">
+                        <Label Text="{Binding Nome}" FontSize="16" />
+                        <StackLayout BindableLayout.ItemsSource="{Binding ConteudoTitulos}" Orientation="Vertical">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+                                    <Label Text="{Binding .}" FontSize="12" TextColor="Gray" />
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </StackLayout>
+                    </StackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <HorizontalStackLayout Spacing="12">
+            <Button Text="Adicionar Playlist" Clicked="OnCreatePlaylistClicked" HorizontalOptions="FillAndExpand" />
+            <Button Text="Remover Selecionado" Clicked="OnRemoveSelectedClicked" HorizontalOptions="FillAndExpand" />
+            <Button Text="Editar Selecionado" Clicked="OnEditSelectedClicked" HorizontalOptions="FillAndExpand" />
+        </HorizontalStackLayout>
+
+    </VerticalStackLayout>
+</ContentPage>

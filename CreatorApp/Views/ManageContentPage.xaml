@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CreatorApp.Views.ManageContentPage"
+             Title="Gerenciar Conteúdo">
+
+    <VerticalStackLayout Padding="16" Spacing="12">
+        <Label Text="Conteúdo" FontSize="20" />
+
+        <CollectionView x:Name="ContentList" SelectionMode="Single" HeightRequest="300">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems Mode="Execute">
+                                <SwipeItem Text="Excluir" BackgroundColor="#E74C3C" Invoked="OnDeleteInvoked" />
+                                <SwipeItem Text="Editar" BackgroundColor="#F1C40F" Invoked="OnEditInvoked" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+                        <Grid Padding="10" ColumnDefinitions="*,Auto">
+                            <Label Text="{Binding Titulo}" FontSize="16" />
+                            <Label Text="{Binding TipoDisplay}" FontSize="12" HorizontalOptions="End" Grid.Column="1" />
+                        </Grid>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <HorizontalStackLayout Spacing="12">
+            <Button Text="Adicionar Conteúdo" Clicked="OnAddContentClicked" HorizontalOptions="FillAndExpand" />
+            <Button Text="Remover Selecionado" Clicked="OnDeleteSelectedClicked" HorizontalOptions="FillAndExpand" />
+            <Button Text="Editar Selecionado" Clicked="OnEditSelectedClicked" HorizontalOptions="FillAndExpand" />
+            <Button Text="Upload Arquivo" Clicked="OnUploadClicked" HorizontalOptions="FillAndExpand" />
+        </HorizontalStackLayout>
+
+    </VerticalStackLayout>
+</ContentPage>
